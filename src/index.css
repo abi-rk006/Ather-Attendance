@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@200..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-roboto: 'Roboto', sans-serif;
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --font-oswald: 'Oswald', sans-serif;
+
+  --color-cream: rgb(238 223 199);
+  --color-crimson: rgb(185 54 54);
+  --color-ink: rgb(17 24 39);
+}
+
+@layer base {
+  body {
+    @apply bg-cream/10 text-ink antialiased;
+  }
+}
