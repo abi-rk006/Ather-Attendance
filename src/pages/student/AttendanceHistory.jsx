@@ -1,4 +1,10 @@
 export default function History() {
+
+    let AttendanceHistory = [
+        { subject: "Data Structure and Algorithms", date: "Feb 24, 2026", period: "1", is: "Present" },
+        { subject: "Deep Learning", date: "Feb 25, 2026", period: "2", is: "Present" },
+        { subject: "Machine Learning", date: "Feb 26, 2026", period: "3", is: "Absent" }
+    ]
     return (
         <div className="w-[90%] mx-auto lg:w-full lg:mx-0 space-y-5" >
             <div className="space-y-4 lg:flex lg:justify-between lg:items-center">
@@ -47,36 +53,21 @@ export default function History() {
                 </div>
             </div>
             <div className="grid gap-5">
-                <div className="lg:flex bg-white rounded-2xl p-3 space-y-1 justify-between items-center transitio ease-out duration-300 hover:shadow-[0_0_10px_rgba(0,0,0,0.3)]">
-                    <div className="space-y-1">
-                        <div className="text-lg lg:text-2xl font-bold text-crimson">Data Structure and Algorithms</div>
-                        <div className="flex justify-between">
-                            <span className="text-sm">Feb 24, 2026</span>
-                            <span className="text-sm">Period 1</span>
+
+                {
+                    AttendanceHistory.map((history) => (
+                        <div className="lg:flex bg-white rounded-2xl p-3 space-y-1 justify-between items-center transitio ease-out duration-300 hover:shadow-[0_0_10px_rgba(0,0,0,0.3)]">
+                            <div className="space-y-1">
+                                <div className="text-lg lg:text-2xl font-bold text-crimson">{`${history.subject}`}</div>
+                                <div className="flex justify-between">
+                                    <span className="text-sm">{`${history.date}`}</span>
+                                    <span className="text-sm">{`${history.period} Period`}</span>
+                                </div>
+                            </div>
+                            <div className="w-fit px-1 flex justify-center bg-crimson/20 text-crimson rounded-2xl">{`${history.is}`}</div>
                         </div>
-                    </div>
-                    <div className="w-fit px-1 flex justify-center bg-crimson/20 text-crimson rounded-2xl">Present</div>
-                </div>
-                <div className="lg:flex bg-white rounded-2xl p-3 space-y-1 justify-between items-center transitio ease-out duration-300 hover:shadow-[0_0_10px_rgba(0,0,0,0.3)]">
-                    <div className="space-y-1">
-                        <div className="text-lg lg:text-2xl font-bold text-crimson">Deep Learning</div>
-                        <div className="flex justify-between">
-                            <span className="text-sm">Feb 25, 2026</span>
-                            <span className="text-sm">Period 2</span>
-                        </div>
-                    </div>
-                    <div className="w-fit px-1 flex justify-center bg-crimson/20 text-crimson rounded-2xl">Present</div>
-                </div>
-                <div className="lg:flex bg-white rounded-2xl p-3 space-y-1 justify-between items-center transitio ease-out duration-300 hover:shadow-[0_0_10px_rgba(0,0,0,0.3)]">
-                    <div className="space-y-1">
-                        <div className="text-lg lg:text-2xl font-bold text-crimson">Machine learning</div>
-                        <div className="flex justify-between">
-                            <span className="text-sm">Feb 26, 2026</span>
-                            <span className="text-sm">Period 3</span>
-                        </div>
-                    </div>
-                    <div className="w-fit px-1 flex justify-center bg-crimson/20 text-crimson rounded-2xl">Present</div>
-                </div>
+                    ))
+                }
             </div>
         </div >
     )

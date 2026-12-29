@@ -1,6 +1,10 @@
 import Button from '@/component/button';
 
 export default function FacultyDashboard() {
+    let todaySessions = [
+        { class: "B.tech AI", subject: "Maths", period: "1", time: "9.00 - 10.00" },
+        { class: "B.tech AI", subject: "Science", period: "2", time: "10.00 - 11.00" },
+        { class: "B.tech AI", subject: "Social", period: "3", time: "11.00 - 12.00" }]
     return (
         <div className="space-y-5">
             <div className="space-y-3">
@@ -49,98 +53,42 @@ export default function FacultyDashboard() {
             <div className="space-y-5">
                 <div className="gap-1 flex flex-col sm:flex-row sm:justify-between">
                     <span className="text-2xl font-bold text-crimson">Today's Session</span>
-                    <span className="text-gray-500">3 Session Total</span>
+                    <span className="text-gray-500">{todaySessions.length} Session Total</span>
                 </div>
-                <div className="grid sm:grid-cols-3 bg-white p-3 py-4 rounded-2xl gap-y-2 ">
-                    <div className="flex justify-around items-center px-3">
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Class</span>
-                            <span className="text-lg font-semibold">B.tech AI</span>
+                {
+                    todaySessions.map((session) => (
+                        <div className="grid sm:grid-cols-3 bg-white p-3 py-4 rounded-2xl gap-y-2 ">
+                            <div className="flex justify-around items-center px-3">
+                                <div className="flex flex-col items-center justify-center">
+                                    <span className="text-sm text-gray-600">Class</span>
+                                    <span className="text-lg font-semibold">{session.class}</span>
+                                </div>
+                                <div className="flex flex-col items-center justify-center">
+                                    <span className="text-sm text-gray-600">Subject</span>
+                                    <span className="text-lg font-semibold">{session.subject}</span>
+                                </div>
+                            </div>
+                            <div className="flex justify-around items-center px-3">
+                                <div className="flex flex-col items-center justify-center">
+                                    <span className="text-sm text-gray-600">Period</span>
+                                    <span className="text-lg font-semibold">{`Period ${session.period}`}</span>
+                                </div>
+                                <div className="flex flex-col items-center justify-center">
+                                    <span className="text-sm text-gray-600">Time</span>
+                                    <span className="text-lg font-semibold">{session.time}</span>
+                                </div>
+                            </div>
+                            <div className="flex justify-around items-center px-3">
+                                <div className="flex flex-col">
+                                    <span className="text-sm text-gray-800 bg-cream px-2 rounded-lg">Completed</span>
+                                </div>
+                                <div className="flex flex-col">
+                                    <button className="border-1 border-gray-500 px-2 rounded-sm">View Attendance</button>
+                                </div>
+                            </div>
                         </div>
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Subject</span>
-                            <span className="text-lg font-semibold">Maths</span>
-                        </div>
-                    </div>
-                    <div className="flex justify-around items-center px-3">
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Period</span>
-                            <span className="text-lg font-semibold">Period 1</span>
-                        </div>
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Time</span>
-                            <span className="text-lg font-semibold">9.00 - 10.00</span>
-                        </div>
-                    </div>
-                    <div className="flex justify-around items-center px-3">
-                        <div className="flex flex-col">
-                            <span className="text-sm text-gray-800 bg-cream px-2 rounded-lg">Completed</span>
-                        </div>
-                        <div className="flex flex-col">
-                            <button className="border-1 border-gray-500 px-2 rounded-sm">View Attendance</button>
-                        </div>
-                    </div>
-                </div>
-                <div className="grid sm:grid-cols-3 bg-white p-3 py-4 rounded-2xl gap-y-2 ">
-                    <div className="flex justify-around items-center px-3">
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Class</span>
-                            <span className="text-lg font-semibold">B.tech AI</span>
-                        </div>
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Subject</span>
-                            <span className="text-lg font-semibold">Maths</span>
-                        </div>
-                    </div>
-                    <div className="flex justify-around items-center px-3">
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Period</span>
-                            <span className="text-lg font-semibold">Period 1</span>
-                        </div>
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Time</span>
-                            <span className="text-lg font-semibold">9.00 - 10.00</span>
-                        </div>
-                    </div>
-                    <div className="flex justify-around items-center px-3">
-                        <div className="flex flex-col">
-                            <span className="text-sm text-gray-800 bg-cream px-2 rounded-lg">Completed</span>
-                        </div>
-                        <div className="flex flex-col">
-                            <button className="border-1 border-gray-500 px-2 rounded-sm">View Attendance</button>
-                        </div>
-                    </div>
-                </div>
-                <div className="grid sm:grid-cols-3 bg-white p-3 py-4 rounded-2xl gap-y-2 ">
-                    <div className="flex justify-around items-center px-3">
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Class</span>
-                            <span className="text-lg font-semibold">B.tech AI</span>
-                        </div>
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Subject</span>
-                            <span className="text-lg font-semibold">Maths</span>
-                        </div>
-                    </div>
-                    <div className="flex justify-around items-center px-3">
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Period</span>
-                            <span className="text-lg font-semibold">Period 1</span>
-                        </div>
-                        <div className="flex flex-col items-center justify-center">
-                            <span className="text-sm text-gray-600">Time</span>
-                            <span className="text-lg font-semibold">9.00 - 10.00</span>
-                        </div>
-                    </div>
-                    <div className="flex justify-around items-center px-3">
-                        <div className="flex flex-col">
-                            <span className="text-sm text-gray-800 bg-cream px-2 rounded-lg">Completed</span>
-                        </div>
-                        <div className="flex flex-col">
-                            <button className="border-1 border-gray-500 px-2 rounded-sm">View Attendance</button>
-                        </div>
-                    </div>
-                </div>
+                    ))
+                }
             </div>
         </div >
     )

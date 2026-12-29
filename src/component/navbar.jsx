@@ -11,7 +11,7 @@ function NavItem({ link, onNavigate, variant = "drawer" }) {
 
     const baseClasses =
         variant === "topbar"
-            ? "flex items-center gap-2 text-sm font-semibold transition-colors cursor-pointer"
+            ? "flex items-center gap-2 text-md font-semibold transition-colors cursor-pointer"
             : "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors";
 
     const inactiveClasses =
@@ -161,8 +161,8 @@ export default function Navbar({
             {/* Desktop Top Bar (only when variant="topbar") */}
             {
                 !isSidebar && (
-                    <header className="hidden sticky top-0 z-50 lg:bg-cream/85 lg:backdrop-blur-sm lg:flex lg:justify-between lg:items-center lg:py-3 lg:px-5 border-b border-black/5">
-                        <div className="text-base text-crimson font-medium font-oswald shrink-0">
+                    <header className="hidden sticky top-0 z-50 lg:bg-cream/85 lg:backdrop-blur-sm lg:flex lg:justify-between lg:items-center lg:py-5 lg:px-5 border-b border-black/5">
+                        <div className="text-base text-lg text-crimson font-medium font-oswald shrink-0">
                             {brand}
                         </div>
                         <nav className="flex items-center gap-x-6">
