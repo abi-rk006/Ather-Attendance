@@ -1,4 +1,8 @@
 export default function AttendanceHistroy() {
+    let AttendanceHistory = [
+        { period: "2", date: "Oct 24, 2026", subject: "Deep Learning", course: "B.Tech AI", present: "18", absent: "1" },
+        { period: "2", date: "Oct 24, 2026", subject: "Machine Learning", course: "B.Tech AI", present: "13", absent: "5" }
+    ]
     return (
         <div className="space-y-5">
             <div className="border-b border-gray-400 pb-3">
@@ -42,46 +46,30 @@ export default function AttendanceHistroy() {
                 <button className="border-1 border-gray-300 p-2 rounded-lg w-fit h-fit mt-auto">Reset Filters</button>
             </div>
             <div className="space-y-5">
-                <div className="bg-white rounded-lg grid lg:grid-cols-2 p-3 gap-1">
-                    <div className="flex flex-col space-y-1">
-                        <div className="flex justify-between lg:justify-start lg:space-x-5">
-                            <span className="bg-crimson/10 text-crimson rounded-lg px-1">Period 2</span>
-                            <span>Oct 24, 2026</span>
+                {
+                    AttendanceHistory.map((history) => (
+                        <div className="bg-white rounded-lg grid lg:grid-cols-2 p-3 gap-1">
+                            <div className="flex flex-col space-y-1">
+                                <div className="flex justify-between lg:justify-start lg:space-x-5">
+                                    <span className="bg-crimson/10 text-crimson rounded-lg px-1">Period {history.period}</span>
+                                    <span>{history.date}</span>
+                                </div>
+                                <span className="text-lg font-bold">{history.subject}</span>
+                                <span className="text-gray-500 text-md">{history.course}</span>
+                            </div>
+                            <div className="flex justify-between lg:justify-evenly gap-2 items-center">
+                                <div className="flex flex-col">
+                                    <span className="text-gray-500">Attendance Summary</span>
+                                    <span className="text-lg">{history.present} / {history.absent}</span>
+                                </div>
+                                <div className="flex items-center space-x-2 bg-crimson/20 px-2 rounded-2xl w-fit shrink-0">
+                                    <div className="w-2 h-2 rounded-full bg-crimson" />
+                                    <div className="text-crimson">Completed</div>
+                                </div>
+                            </div>
                         </div>
-                        <span className="text-lg font-bold">Deep Learning</span>
-                        <span className="text-gray-500 text-md">B.Tech AI</span>
-                    </div>
-                    <div className="flex justify-between lg:justify-evenly gap-2 items-center">
-                        <div className="flex flex-col">
-                            <span className="text-gray-500">Attendance Summary</span>
-                            <span className="text-lg">Present / Absent</span>
-                        </div>
-                        <div className="flex items-center space-x-2 bg-crimson/20 px-2 rounded-2xl w-fit shrink-0">
-                            <div className="w-2 h-2 rounded-full bg-crimson" />
-                            <div className="text-crimson">Completed</div>
-                        </div>
-                    </div>
-                </div>
-                <div className="bg-white rounded-lg grid lg:grid-cols-2 p-3 gap-1">
-                    <div className="flex flex-col space-y-1">
-                        <div className="flex justify-between lg:justify-start lg:space-x-5">
-                            <span className="bg-crimson/10 text-crimson rounded-lg px-1">Period 2</span>
-                            <span>Oct 24, 2026</span>
-                        </div>
-                        <span className="text-lg font-bold">Machine Learning</span>
-                        <span className="text-gray-500 text-md">B.Tech AI</span>
-                    </div>
-                    <div className="flex justify-between lg:justify-evenly gap-2 items-center">
-                        <div className="flex flex-col">
-                            <span className="text-gray-500">Attendance Summary</span>
-                            <span className="text-lg">Present / Absent</span>
-                        </div>
-                        <div className="flex items-center space-x-2 bg-crimson/20 px-2 rounded-2xl w-fit shrink-0">
-                            <div className="w-2 h-2 rounded-full bg-crimson" />
-                            <div className="text-crimson">Completed</div>
-                        </div>
-                    </div>
-                </div>           </div>
+                    ))}
+            </div>
         </div>
     )
 }

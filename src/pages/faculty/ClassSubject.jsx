@@ -2,6 +2,14 @@ import Button from "@/component/button";
 import { Link } from "react-router-dom"
 
 export default function ClassSubject() {
+    let MyClasses = [
+        { id: "STU-2025-41", name: "Julian Mercer", gmail: "j.mether@ather.edu", students: "42", subjects: ["AD3301", "AD3391"] },
+        { id: "STU-2025-41", name: "Julian Mercer", gmail: "j.mether@ather.edu", students: "42", subjects: ["AD3301", "AD3391"] }]
+
+    let MySubjects = [
+        { id: "STU-2025-41", sub_name: "CS-201: Data Structure & Algorithm", class: "Taught in: B.Sc. Computer Science - Year 2", periods: "4" },
+        { id: "STU-2025-41", sub_name: "CS-201: Data Structure & Algorithm", class: "Taught in: B.Sc. Computer Science - Year 2", periods: "4" }]
+
     return (
         <div className="space-y-5">
             <div className="space-y-2">
@@ -47,108 +55,52 @@ export default function ClassSubject() {
                 <span className="text-sm text-gray-500">3 of 4 Classes</span>
             </div>
             <div className="grid lg:grid-cols-3 gap-5">
-                <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
-                    <div className="flex justify-between items-center">
-                        <div>
-                            <span className="text-lg font-bold">Julian Mercer</span><br />
-                            <span className="text-sm text-gray-600">j.mether@ather.edu</span>
-                        </div>
-                        <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md">STU-2025-41</div>
-                    </div>
-                    <div className="space-y-3">
-                        <div className="flex flex-col space-y-2 border-b border-gray-300 pb-5">
-                            <span className="text-sm text-gray-500">42 Students</span>
-                            <div className="space-x-3">
-                                <span className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">AD3301</span>
-                                <span className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">AD3391</span>
+                {
+                    MyClasses.map((myclass) => (
+                        <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
+                            <div className="flex justify-between items-center">
+                                <div>
+                                    <span className="text-lg font-bold">{myclass.name}</span><br />
+                                    <span className="text-sm text-gray-600">{myclass.gmail}</span>
+                                </div>
+                                <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md">{myclass.id}</div>
                             </div>
-                        </div>
-                        <div>
-                            <Link to="/faculty/mystudents" className="text-crimson cursor-pointer"> View Students</Link>
-                        </div>
-                    </div>
-                </div>
-                <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
-                    <div className="flex justify-between items-center">
-                        <div>
-                            <span className="text-lg font-bold">Julian Mercer</span><br />
-                            <span className="text-sm text-gray-600">j.mether@ather.edu</span>
-                        </div>
-                        <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md">STU-2025-41</div>
-                    </div>
-                    <div className="space-y-3">
-                        <div className="flex flex-col space-y-2 border-b border-gray-300 pb-5">
-                            <span className="text-sm text-gray-500">42 Students</span>
-                            <div className="space-x-3">
-                                <span className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">AD3301</span>
-                                <span className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">AD3391</span>
+                            <div className="space-y-3">
+                                <div className="flex flex-col space-y-2 border-b border-gray-300 pb-5">
+                                    <span className="text-sm text-gray-500">{myclass.students} Students</span>
+                                    <div className="space-x-3">
+                                        {
+                                            myclass.subjects.map((subject) => (
+                                                <span className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">{subject}</span>
+                                            ))}
+                                    </div>
+                                </div>
+                                <div>
+                                    <Link to="/faculty/mystudents" className="text-crimson cursor-pointer"> View Students</Link>
+                                </div>
                             </div>
-                        </div>
-                        <div>
-                            <Link to="/faculty/mystudents" className="text-crimson cursor-pointer"> View Students</Link>
-                        </div>
-                    </div>
-                </div>
-                <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
-                    <div className="flex justify-between items-center">
-                        <div>
-                            <span className="text-lg font-bold">Julian Mercer</span><br />
-                            <span className="text-sm text-gray-600">j.mether@ather.edu</span>
-                        </div>
-                        <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md">STU-2025-41</div>
-                    </div>
-                    <div className="space-y-3">
-                        <div className="flex flex-col space-y-2 border-b border-gray-300 pb-5">
-                            <span className="text-sm text-gray-500">42 Students</span>
-                            <div className="space-x-3">
-                                <span className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">AD3301</span>
-                                <span className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">AD3391</span>
-                            </div>
-                        </div>
-                        <div>
-                            <Link to="/faculty/mystudents" className="text-crimson cursor-pointer"> View Students</Link>
-                        </div>
-                    </div>
-                </div>
+                        </div>))
+                }
             </div>
             <div className="flex justify-between items-center">
                 <span className="text-2xl font-bold">My Subjects</span>
                 <span className="text-sm text-gray-500">5 active subjects</span>
             </div>
             <div className="grid lg:grid-cols-3 gap-5">
-                <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
-                    <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">STU-2025-41</div>
-                    <div className="border-b border-gray-300 pb-3">
-                        <span className="text-lg font-bold">CS-201: Data Structures & Algorithms</span><br />
-                        <span className="text-sm text-gray-600">Taught in: B.Sc. Computer Science - Year 2</span><br />
-                        <span className="text-sm text-gray-600">4 Weekly Periods</span>
-                    </div>
-                    <div>
-                        <Link to="/faculty/mystudents" className="text-crimson cursor-pointer"> View Students</Link>
-                    </div>
-                </div>
-                <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
-                    <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">STU-2025-41</div>
-                    <div className="border-b border-gray-300 pb-3">
-                        <span className="text-lg font-bold">CS-201: Data Structures & Algorithms</span><br />
-                        <span className="text-sm text-gray-600">Taught in: B.Sc. Computer Science - Year 2</span><br />
-                        <span className="text-sm text-gray-600">4 Weekly Periods</span>
-                    </div>
-                    <div>
-                        <Link to="/faculty/mystudents" className="text-crimson cursor-pointer"> View Students</Link>
-                    </div>
-                </div>
-                <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
-                    <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">STU-2025-41</div>
-                    <div className="border-b border-gray-300 pb-3">
-                        <span className="text-lg font-bold">CS-201: Data Structures & Algorithms</span><br />
-                        <span className="text-sm text-gray-600">Taught in: B.Sc. Computer Science - Year 2</span><br />
-                        <span className="text-sm text-gray-600">4 Weekly Periods</span>
-                    </div>
-                    <div>
-                        <Link to="/faculty/mystudents" className="text-crimson cursor-pointer"> View Students</Link>
-                    </div>
-                </div>
+                {
+                    MySubjects.map((mysubject) => (
+                        <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
+                            <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">{mysubject.id}</div>
+                            <div className="border-b border-gray-300 pb-3">
+                                <span className="text-lg font-bold">{mysubject.sub_name}</span><br />
+                                <span className="text-sm text-gray-600">{mysubject.class}</span><br />
+                                <span className="text-sm text-gray-600">{mysubject.periods} Weekly Periods</span>
+                            </div>
+                            <div>
+                                <Link to="/faculty/mystudents" className="text-crimson cursor-pointer"> View Students</Link>
+                            </div>
+                        </div>))
+                }
             </div>
         </div>
     )

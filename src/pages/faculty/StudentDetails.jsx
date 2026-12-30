@@ -1,5 +1,9 @@
 import Button from "@/component/button";
 export default function StudentDetails() {
+    let StudentDetails = [
+        { id: "STU-2025-41", name: "Julian Mercer", gmail: "j.mether@ather.edu", class: "B.Tech AI", subjects: ["Deep Learning", "Machine Learning"] },
+        { id: "STU-2025-41", name: "Julian Mercer", gmail: "j.mether@ather.edu", class: "B.Tech AI", subjects: ["Deep Learning", "Machine Learning"] }]
+
     return (
         <div className="space-y-5">
             <div className="space-y-2">
@@ -83,26 +87,31 @@ export default function StudentDetails() {
                         </div>
                     </div>
                     <div className="grid lg:grid-cols-3 gap-5">
-                        <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
-                            <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">STU-2025-41</div>
-                            <div className="border-b border-gray-300 pb-3">
-                                <span className="text-lg font-bold">Julian Mercer</span><br />
-                                <span className="text-sm text-gray-600">j.mether@ather.edu</span>
-                            </div>
-                            <div className="space-y-3">
-                                <div className="flex flex-col gap-1">
-                                    <span className="text-sm text-gray-350">Assigned Class</span>
-                                    <span className="text-lg font-semibold">B.Tech AI</span>
-                                </div>
-                                <div className="flex flex-col space-y-2">
-                                    <span className="text-sm text-gray-500">Enrolled Subject</span>
-                                    <div className="space-x-5">
-                                        <span className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">Deep Learning</span>
-                                        <span className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">Machine Learning</span>
+                        {
+                            StudentDetails.map((detail) => (
+                                <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
+                                    <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">{detail.id}</div>
+                                    <div className="border-b border-gray-300 pb-3">
+                                        <span className="text-lg font-bold">{detail.name}</span><br />
+                                        <span className="text-sm text-gray-600">{detail.gmail}</span>
+                                    </div>
+                                    <div className="space-y-3">
+                                        <div className="flex flex-col gap-1">
+                                            <span className="text-sm text-gray-350">Assigned Class</span>
+                                            <span className="text-lg font-semibold">{detail.class}</span>
+                                        </div>
+                                        <div className="flex flex-col space-y-2">
+                                            <span className="text-sm text-gray-500">Enrolled Subject</span>
+                                            <div className="space-x-5">
+                                                {
+                                                    detail.subjects.map((subject) => (
+                                                        <span className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">{subject}</span>))
+                                                }
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
+                            ))}
                         <div className="bg-white p-4 rounded-lg space-y-3 transition ease-out duration-300 hover:shadow-[1px_1px_3px_rgba(225,20,50,0.8)]">
                             <div className="text-sm text-crimson bg-crimson/20 p-1 rounded-md w-fit">STU-2025-41</div>
                             <div className="border-b border-gray-300 pb-3">
